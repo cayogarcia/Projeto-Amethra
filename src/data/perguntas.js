@@ -22,6 +22,12 @@ export const NIVEIS_DIFICULDADE = [
   { id: 'dificil', nome: 'Difícil' },
 ];
 
+export const PONTOS_POR_NIVEL = {
+  facil: 5,
+  medio: 10,
+  dificil: 15,
+};
+
 export const BANCO_DE_PERGUNTAS = [
   // ==========================================
   // CRISTALOGRAFIA (11 questões)
