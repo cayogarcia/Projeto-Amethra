@@ -26,7 +26,6 @@ export const BANCO_DE_PERGUNTAS = [
   // ==========================================
   // CRISTALOGRAFIA (11 questões)
   // ==========================================
-  
   {
     id: 1,
     area: 'cristalografia',
