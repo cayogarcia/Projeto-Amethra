@@ -23,6 +23,10 @@ export const NIVEIS_DIFICULDADE = [
 ];
 
 export const BANCO_DE_PERGUNTAS = [
+  // ==========================================
+  // CRISTALOGRAFIA (11 questões)
+  // ==========================================
+  
   {
     id: 1,
     area: 'cristalografia',
@@ -166,7 +170,9 @@ export const BANCO_DE_PERGUNTAS = [
     respostaCorreta: 2,
     justificativa: "A resposta é 'C' pois é essa configuração que forma um sistema cristalino isométrico/cúbico (a = b = c / α = β = γ = 90 graus)."
   },
-
+  // ==========================================
+  // MINERALOGIA (12 questões)
+  // ==========================================
   {
     id: 12,
     area: 'mineralogia',
