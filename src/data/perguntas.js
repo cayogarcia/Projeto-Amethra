@@ -10,6 +10,7 @@ import imgJustificativa5 from '../assets/Justificativa5.png';
 import imgJustificativa7 from '../assets/Justificativa7.png';
 
 export const AREAS_CONHECIMENTO = [
+  { id: 'todas', nome: 'Todas as Áreas (Modo Misto)'},
   { id: 'cristalografia', nome: 'Cristalografia'},
   { id: 'mineralogia', nome: 'Mineralogia'},
 ];
