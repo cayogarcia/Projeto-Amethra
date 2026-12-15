@@ -10,14 +10,8 @@ import imgJustificativa5 from '../assets/Justificativa5.png';
 import imgJustificativa7 from '../assets/Justificativa7.png';
 
 export const AREAS_CONHECIMENTO = [
-  { id: 'todas', nome: 'Todas as Áreas' },
   { id: 'cristalografia', nome: 'Cristalografia'},
   { id: 'mineralogia', nome: 'Mineralogia'},
-  { id: 'gemologia', nome: 'Gemologia'},
-  { id: 'geologia-geral', nome: 'Geologia Geral'},
-  { id: 'gemas-sinteticas', nome: 'Gemas Sintéticas'},
-  { id: 'lapidacao', nome: 'Lapidação'},
-  { id: 'mineralogia-otica', nome: 'Mineralogia Ótica' },
 ];
 
 export const NIVEIS_DIFICULDADE = [
@@ -28,7 +22,6 @@ export const NIVEIS_DIFICULDADE = [
 ];
 
 export const BANCO_DE_PERGUNTAS = [
-
   {
     id: 1,
     area: 'cristalografia',
@@ -71,7 +64,7 @@ export const BANCO_DE_PERGUNTAS = [
   },
   {
     id: 4,
-    area: 'mineralogia-otica',
+    area: 'cristalografia',
     nivel: 'facil',
     pergunta: "O que é a luz polarizada?",
     opcoes: [
@@ -131,7 +124,7 @@ export const BANCO_DE_PERGUNTAS = [
   },
   {
     id: 9,
-    area: 'mineralogia-otica',
+    area: 'cristalografia',
     nivel: 'dificil',
     pergunta: "Um feixe não polarizado incide de um meio 1 para meio 2 no ângulo de Brewster. Sabendo que n₁ > n₂, qual afirmação é correta?",
     opcoes: [
@@ -145,7 +138,7 @@ export const BANCO_DE_PERGUNTAS = [
   },
   {
     id: 10,
-    area: 'mineralogia-otica',
+    area: 'cristalografia',
     nivel: 'dificil',
     pergunta: "Seguindo as construções de Huygens do cristal tetragonal mostrado determine os raios extraordinários e os raios ordinários.",
     imagens: [imgQuestao10A, imgQuestao10B],
@@ -158,7 +151,6 @@ export const BANCO_DE_PERGUNTAS = [
     respostaCorreta: 2,
     justificativa: "Em um cristal tetragonal, a anisotropia óptica faz com que os raios ordinário e extraordinário tenham comportamentos diferentes dependendo da direção de propagação em relação ao eixo óptico. A alternativa C é a que corresponde às classificações dos raios nas quatro construções mostradas na figura."
   },
-
   {
     id: 11,
     area: 'cristalografia',
@@ -173,6 +165,7 @@ export const BANCO_DE_PERGUNTAS = [
     respostaCorreta: 2,
     justificativa: "A resposta é 'C' pois é essa configuração que forma um sistema cristalino isométrico/cúbico (a = b = c / α = β = γ = 90 graus)."
   },
+
   {
     id: 12,
     area: 'mineralogia',
@@ -208,21 +201,20 @@ export const BANCO_DE_PERGUNTAS = [
     pergunta: "Como são denominados os minerais que possuem a mesma composição química, mas apresentam estruturas cristalinas diferentes (arranjos atômicos distintos)?",
     opcoes: ["Isomorfos", "Polimorfos", "Pseudomorfos", "Amorfos"],
     respostaCorreta: 1,
-    justificativa: "A resposta é 'B' pois minerais 'Polimorfos' é exatamente isso: Possuem a mesma composição química, mas estrutura cristalina totalmente diferentes. Um exemplo claro disso é o Diamante e o Grafite, onde são totalmente formados por Carbono, porém apresentam estruturas cristalinas diferentes."
+    justificativa: "A resposta é 'B' pois minerais 'Polimorfos' é exatamente isso: Possuem a mesma composição química, mas estrutura cristalina totalmente diferentes. Isso ocorre pelo fato de como esses minerais se formam, pois, dependendo da quantidade de pressão e temperatura que haver no ambiente de formação, pode resultar em propriedades físicas diferente; Um exemplo claro disso é o Diamante e o Grafite, onde são totalmente formados por Carbono, porém apresentam estruturas cristalinas diferentes."
   },
   {
     id: 15,
-    area: 'gemas-sinteticas',
+    area: 'mineralogia',
     nivel: 'facil',
     pergunta: "Quais das gemas a seguir NÃO pode ser considerada uma gema no sentido amplo?",
     opcoes: ["Ametista", "Pérola", "Diamante", "YAG", "Todas as alternativas estão incorretas"],
     respostaCorreta: 4,
-    justificativa: "A resposta é 'E' pois, resumidamente, uma gema é qualquer material, de origem orgânica ou inorgânica, natural ou sintética (como o YAG - Granada de Ítrio e Alumínio) que, por conta de sua beleza, pode ser usado para adorno pessoal."
+    justificativa: "A resposta é 'E' pois, resumidamente, uma gema é qualquer material, de origem orgânica ou inorgânica, natural ou sintética que, por conta de sua beleza, pode ser usado para adorno pessoal. Todos as gemas à seguir podem sim serem considerados gemas no sentido amplo."
   },
-
   {
     id: 16,
-    area: 'geologia-geral',
+    area: 'mineralogia',
     nivel: 'facil',
     pergunta: "Rochas são apenas calhaus (pedras)?",
     opcoes: [
@@ -237,7 +229,7 @@ export const BANCO_DE_PERGUNTAS = [
   },
   {
     id: 17,
-    area: 'geologia-geral',
+    area: 'mineralogia',
     nivel: 'facil',
     pergunta: "Qual a diferença entre rochas e minerais?",
     opcoes: [
@@ -351,7 +343,7 @@ export const BANCO_DE_PERGUNTAS = [
   },
   {
     id: 25,
-    area: 'geologia-geral',
+    area: 'mineralogia',
     nivel: 'facil',
     pergunta: "Como é a formação das rochas metamórficas?",
     opcoes: [
@@ -364,28 +356,27 @@ export const BANCO_DE_PERGUNTAS = [
     respostaCorreta: 2,
     justificativa: "Rochas metamórficas resultam da transformação de rochas preexistentes devido principalmente à pressão e temperatura, sem fusão completa."
   },
-
   {
     id: 26,
-    area: 'gemologia',
+    area: 'mineralogia',
     nivel: 'medio',
     pergunta: "Durante uma expedição, um pesquisador encontra um cristal verde translúcido associado a pegmatitos graníticos ricos em berílio. Qual gema rara provavelmente está sendo observada?",
     opcoes: ["Jadeíta", "Malaquita", "Esmeralda", "Peridoto"],
     respostaCorreta: 2,
-    justificativa: "A esmeralda é uma variedade verde do mineral berilo, cuja fórmula química é Be₃Al₂Si₆O₁₈. Sua cor verde intensa ocorre principalmente pela presença de pequenas quantidades de cromo e/ou vanádio."
+    justificativa: "A esmeralda é uma variedade verde do mineral berilo, cuja fórmula química é Be₃Al₂Si₆O₁₈. Sua cor verde intensa ocorre principalmente pela presença de pequenas quantidades de cromo e/ou vanádio. Ambientes ricos em berílio, como pegmatitos graníticos, podem favorecer a formação de minerais do grupo do berilo. Porém, a esmeralda normalmente exige uma combinação rara: berílio junto com elementos cromóforos como cromo ou vanádio. Por isso, ela é considerada uma gema rara e de alto valor gemológico."
   },
   {
     id: 27,
-    area: 'gemologia',
+    area: 'mineralogia',
     nivel: 'medio',
     pergunta: "Certos diamantes naturais possuem coloração azul devido à presença de qual elemento químico em sua estrutura cristalina?",
     opcoes: ["Ferro", "Cromo", "Boro", "Titânio"],
     respostaCorreta: 2,
-    justificativa: "Boro. No caso dos diamantes azuis, o elemento mais associado à coloração é o boro, que substitui alguns átomos de carbono na estrutura cristalina."
+    justificativa: "Boro. Diamantes são formados basicamente por carbono, mas pequenas impurezas podem alterar sua cor. No caso dos diamantes azuis, o elemento mais associado à coloração é o boro, que substitui alguns átomos de carbono na estrutura cristalina. Essa substituição muda a forma como o diamante absorve a luz, fazendo com que ele apresente tonalidades azuladas. Quanto mais intensa e uniforme for a cor azul, mais raro e valioso tende a ser o diamante."
   },
   {
     id: 28,
-    area: 'lapidacao',
+    area: 'mineralogia',
     nivel: 'medio',
     pergunta: "O fenômeno óptico conhecido como “chatoyance”, observado no olho-de-tigre, ocorre principalmente devido:",
     opcoes: [
@@ -395,7 +386,7 @@ export const BANCO_DE_PERGUNTAS = [
       "À presença de água aprisionada"
     ],
     respostaCorreta: 1,
-    justificativa: "Presença de inclusões fibrosas alinhadas. Esse fenômeno só aparece bem quando a pedra é lapidada em formato cabochão, pois a superfície arredondada ajuda a concentrar a luz em uma linha brilhante."
+    justificativa: "Presença de inclusões fibrosas alinhadas. O fenômeno chamado chatoyance, ou \"efeito olho-de-gato\", acontece quando a luz reflete em estruturas fibrosas ou inclusões orientadas dentro da gema. No olho-de-tigre, esse efeito cria uma faixa luminosa móvel que lembra o brilho do olho de um felino. Esse fenômeno só aparece bem quando a pedra é lapidada em formato cabochão, pois a superfície arredondada ajuda a concentrar a luz em uma linha brilhante. É um ótimo exemplo de como a beleza de uma gema depende tanto da composição quanto da estrutura interna."
   },
   {
     id: 29,
@@ -404,11 +395,11 @@ export const BANCO_DE_PERGUNTAS = [
     pergunta: "Um cristal reage fortemente ao ácido clorídrico diluído e apresenta clivagem romboédrica perfeita. Qual mineral provavelmente está sendo analisado?",
     opcoes: ["Quartzo", "Feldspato", "Pirita", "Calcita"],
     respostaCorreta: 3,
-    justificativa: "Calcita. A calcita é um carbonato de cálcio (CaCO₃) que reage com ácido clorídrico diluído (efervescência) e possui clivagem romboédrica perfeita."
+    justificativa: "Calcita. A calcita é um carbonato de cálcio, com fórmula química CaCO₃. Uma de suas principais características diagnósticas é reagir com ácido clorídrico diluído, liberando bolhas de gás carbônico. Esse processo é chamado de efervescência. Além disso, a calcita possui clivagem romboédrica perfeita, ou seja, tende a se quebrar em formas inclinadas características. Por isso, a combinação \"reage ao ácido + clivagem romboédrica\" é uma pista clássica para identificar calcita em laboratório."
   },
   {
     id: 30,
-    area: 'gemologia',
+    area: 'mineralogia',
     nivel: 'medio',
     pergunta: "A famosa mudança de cor da alexandrita ocorre devido principalmente:",
     opcoes: [
@@ -418,6 +409,6 @@ export const BANCO_DE_PERGUNTAS = [
       "À oxidação superficial do mineral"
     ],
     respostaCorreta: 0,
-    justificativa: "Absorção seletiva da luz por cromo. A alexandrita é uma variedade rara do mineral crisoberilo que muda de cor conforme a fonte de luz."
+    justificativa: "Absorção seletiva da luz por cromo. A alexandrita é uma variedade rara do mineral crisoberilo, famosa por mudar de cor conforme a fonte de luz. Em luz natural ou fluorescente, costuma aparecer verde a verde-azulada; em luz incandescente, pode parecer vermelha, púrpura ou arroxeada. Esse efeito ocorre devido à presença de cromo, que absorve certos comprimentos de onda da luz de maneira seletiva. Por isso, a alexandrita é conhecida pela frase clássica: \"esmeralda de dia, rubi à noite\"."
   }
 ];
