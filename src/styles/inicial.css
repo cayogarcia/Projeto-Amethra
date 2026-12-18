@@ -261,16 +261,22 @@ body {
   }
 
   .main-content {
-    flex-direction: column;
-    gap: 20px;
+    flex-direction: row;      /* Mantém os elementos em linha */
+    flex-wrap: wrap;          /* Permite que o card quebre para a linha de baixo */
+    justify-content: center;  /* Centraliza os mascotes lado a lado */
+    align-items: center;
+    gap: 16px;
     padding: 20px 14px;
   }
 
   .mascote {
-    width: 120px;
+    width: 110px;
+    order: 1;                 /* Coloca os dois mascotes juntos no topo */
   }
 
   .card-welcome {
+    order: 2;                 /* Coloca o card logo abaixo dos mascotes */
+    width: 100%;
     padding: 24px 18px;
   }
 
