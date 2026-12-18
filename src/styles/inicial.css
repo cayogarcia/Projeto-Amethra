@@ -17,13 +17,14 @@ body {
     #8757f5 100%
   );
   min-height: 100vh;
-  min-width: 1024px; /* Garante que a estrutura nunca encolha menos que a tela de um monitor */
+  width: 100%;
+  overflow-x: hidden;
 }
 
 .home-container {
   display: flex;
   flex-direction: column;
-  align-items: center; /* Centraliza todo o bloco na tela */
+  align-items: center;
   min-height: 100vh;
   width: 100%;
 }
@@ -34,6 +35,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
   padding: 20px 40px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
   width: 100%;
@@ -52,6 +55,7 @@ body {
   display: flex;
   gap: 15px;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 .btn-nav {
@@ -60,7 +64,7 @@ body {
   color: #000000;
   padding: 10px 22px;
   border: 1px solid #4f4f4f;
-  border-radius: 4px; /* Altere para 0px para cantos 100% retos, ou mantenha 4px para um leve acabamento */
+  border-radius: 4px;
   text-decoration: none;
   font-family: 'Outfit', sans-serif;
   font-weight: bold;
@@ -160,7 +164,7 @@ body {
 
 .card-welcome p {
   font-family: 'Outfit', sans-serif;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.5;
   color: #222222;
   margin-bottom: 10px;
@@ -172,8 +176,8 @@ body {
   background: linear-gradient(135deg, #4b1f70, #5b2c83);
   color: white;
   text-align: center;
-  padding: 30px;
-  margin-top: 60px;
+  padding: 30px 20px;
+  margin-top: 40px;
   width: 100%;
 }
 
@@ -187,6 +191,7 @@ body {
 .social-buttons {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 15px;
 }
 
@@ -205,4 +210,87 @@ body {
 .btn-social:hover {
   transform: translateY(-5px) scale(1.05);
   box-shadow: 0 8px 20px rgba(109, 40, 217, 0.4);
+}
+
+/* =========================================
+   TABLETS (até 1024px)
+   ========================================= */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 18px 24px;
+  }
+
+  .logo {
+    font-size: 40px;
+  }
+
+  .main-content {
+    gap: 20px;
+    padding: 25px 16px;
+  }
+
+  .mascote {
+    width: 150px;
+  }
+}
+
+/* =========================================
+   CELULARES (até 768px)
+   ========================================= */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    justify-content: center;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 36px;
+    letter-spacing: 2px;
+  }
+
+  .nav-buttons {
+    gap: 8px;
+    width: 100%;
+  }
+
+  .btn-nav {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .main-content {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 14px;
+  }
+
+  .mascote {
+    width: 120px;
+  }
+
+  .card-welcome {
+    padding: 24px 18px;
+  }
+
+  .card-welcome h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+
+  .card-welcome p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .footer {
+    margin-top: 24px;
+    padding: 24px 16px;
+  }
+
+  .btn-social {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
 }
