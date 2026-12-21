@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/jogar.css';
 import {
@@ -7,6 +7,8 @@ import {
   NIVEIS_DIFICULDADE,
   PONTOS_POR_NIVEL,
 } from '../data/perguntas';
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
 export function Jogar() {
   const [areaSelecionada, setAreaSelecionada] = useState('todas');
@@ -21,6 +23,89 @@ export function Jogar() {
   const [acertos, setAcertos] = useState(0);
   const [pontos, setPontos] = useState(0);
   const [fimDoJogo, setFimDoJogo] = useState(false);
+
+  // Resumo do usuário autenticado (opcional: permite jogar deslogado)
+  const [usuarioResumo, setUsuarioResumo] = useState(null);
+  const [carregandoResumo, setCarregandoResumo] = useState(false);
+  const [autenticado, setAutenticado] = useState(false);
+  const [statusSalvamento, setStatusSalvamento] = useState('');
+
+  const carregarResumoUsuario = useCallback(async () => {
+    const token = localStorage.getItem('amethra_token');
+    if (!token) {
+      setAutenticado(false);
+      setUsuarioResumo(null);
+      setCarregandoResumo(false);
+      return;
+    }
+
+    setAutenticado(true);
+
+    // Fallback imediato com dados salvos no login
+    let usuarioCache = null;
+    try {
+      usuarioCache = JSON.parse(localStorage.getItem('amethra_usuario') || 'null');
+    } catch {
+      usuarioCache = null;
+    }
+
+    if (usuarioCache) {
+      setUsuarioResumo((prev) => ({
+        usuario: usuarioCache,
+        total_pontos: prev?.total_pontos ?? 0,
+        total_acertos: prev?.total_acertos ?? 0,
+        total_partidas: prev?.total_partidas ?? 0,
+      }));
+    }
+
+    setCarregandoResumo(true);
+    try {
+      const resp = await fetch(`${API_URL}/pontuacoes/me`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (resp.status === 401) {
+        localStorage.removeItem('amethra_token');
+        localStorage.removeItem('amethra_usuario');
+        setAutenticado(false);
+        setUsuarioResumo(null);
+        return;
+      }
+
+      if (resp.ok) {
+        const data = await resp.json();
+        setUsuarioResumo(data);
+        setAutenticado(true);
+      }
+    } catch {
+      // Mantém o fallback local se a API estiver indisponível temporariamente
+    } finally {
+      setCarregandoResumo(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    carregarResumoUsuario();
+  }, [carregarResumoUsuario]);
+
+  const handleLogout = () => {
+    localStorage.removeItem('amethra_token');
+    localStorage.removeItem('amethra_usuario');
+    setAutenticado(false);
+    setUsuarioResumo(null);
+    setStatusSalvamento('');
+    setJogoIniciado(false);
+    setFimDoJogo(false);
+    setRespondido(false);
+    setOpcaoSelecionada(null);
+    setIndicePergunta(0);
+    setAcertos(0);
+    setPontos(0);
+  };
+
+  const loginUsuario = autenticado
+    ? usuarioResumo?.usuario?.login || usuarioResumo?.usuario?.nome || null
+    : null;
 
   const perguntasFiltradas = useMemo(() => {
     return BANCO_DE_PERGUNTAS.filter((q) => {
@@ -51,6 +136,7 @@ export function Jogar() {
 
   const iniciarJogo = () => {
     if (perguntasFiltradas.length === 0) return;
+    setStatusSalvamento('');
     setJogoIniciado(true);
     setIndicePergunta(0);
     setAcertos(0);
@@ -63,6 +149,8 @@ export function Jogar() {
   const voltarParaSelecao = () => {
     setJogoIniciado(false);
     setFimDoJogo(false);
+    setStatusSalvamento('');
+    carregarResumoUsuario();
   };
 
   const handleConfirmarResposta = () => {
@@ -75,16 +163,17 @@ export function Jogar() {
     }
   };
 
-  // Salva e envia a soma final ao encerrar a partida
-  const finalizarESalvarPartida = (pontosFinais, acertosFinais) => {
+  // Salva localmente e envia ao backend apenas se houver token válido
+  const finalizarESalvarPartida = async (pontosFinais, acertosFinais) => {
     setFimDoJogo(true);
 
+    const totalPerguntas = perguntasFiltradas.length;
     const registroPartida = {
       data: new Date().toISOString(),
       area: areaSelecionada,
       nivel: nivelSelecionado,
       acertos: acertosFinais,
-      totalPerguntas: perguntasFiltradas.length,
+      totalPerguntas,
       pontos: pontosFinais,
     };
 
@@ -92,10 +181,48 @@ export function Jogar() {
     historicoAtual.push(registroPartida);
     localStorage.setItem('amethra_historico', JSON.stringify(historicoAtual));
 
-    // FUTURO (quando integrar autenticação/banco de dados):
-    // if (usuarioLogado) {
-    //   await supabase.from('pontuacoes').insert({ user_id: usuarioLogado.id, ...registroPartida });
-    // }
+    const token = localStorage.getItem('amethra_token');
+    if (!token) {
+      setAutenticado(false);
+      setStatusSalvamento('Partida concluída sem login (pontuação salva apenas localmente).');
+      return;
+    }
+
+    setStatusSalvamento('Salvando pontuação na sua conta...');
+    try {
+      const resp = await fetch(`${API_URL}/pontuacoes`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          area: areaSelecionada,
+          nivel: nivelSelecionado,
+          acertos: acertosFinais,
+          total_perguntas: totalPerguntas,
+          pontos: pontosFinais,
+        }),
+      });
+
+      if (resp.status === 401) {
+        localStorage.removeItem('amethra_token');
+        localStorage.removeItem('amethra_usuario');
+        setAutenticado(false);
+        setUsuarioResumo(null);
+        setStatusSalvamento('Sessão expirada (salvo apenas localmente).');
+        return;
+      }
+
+      if (!resp.ok) {
+        throw new Error('Falha ao salvar');
+      }
+
+      setStatusSalvamento('Pontuação salva com sucesso!');
+      await carregarResumoUsuario();
+    } catch {
+      setStatusSalvamento('Não foi possível sincronizar agora (salvo localmente).');
+    }
   };
 
   const handleProximaPergunta = () => {
@@ -133,6 +260,65 @@ export function Jogar() {
         <div className="jogar-card">
           {!jogoIniciado ? (
             <div className="jogar-inicio">
+              {/* Barra de status / pontuação inicial (quando logado) ou link de login */}
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: '10px',
+                  padding: '12px 16px',
+                  borderRadius: '12px',
+                  backgroundColor: '#f3e8ff',
+                  color: '#2d1b4e',
+                  marginBottom: '18px',
+                  fontSize: '0.92rem',
+                }}
+              >
+                {autenticado && loginUsuario ? (
+                  <>
+                    <div>
+                      Login: <strong>{loginUsuario}</strong>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                      <span>
+                        Pontuação inicial:{' '}
+                        <strong>
+                          {carregandoResumo ? '...' : `${usuarioResumo?.total_pontos ?? 0} pts`}
+                        </strong>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        style={{
+                          padding: '5px 12px',
+                          borderRadius: '8px',
+                          border: '1px solid #5e2a84',
+                          backgroundColor: '#fff',
+                          color: '#5e2a84',
+                          fontWeight: 'bold',
+                          cursor: 'pointer',
+                          fontSize: '0.82rem',
+                        }}
+                      >
+                        SAIR DA CONTA
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <span>Modo livre (sem salvar pontuação na nuvem).</span>
+                    <Link
+                      to="/login"
+                      style={{ color: '#5e2a84', fontWeight: 'bold', textDecoration: 'underline' }}
+                    >
+                      Entrar na conta
+                    </Link>
+                  </>
+                )}
+              </div>
+
               <h1>QUIZ GEOCIÊNCIAS</h1>
               <p>Escolha a área de conhecimento e o nível de dificuldade para começar:</p>
 
@@ -230,20 +416,43 @@ export function Jogar() {
             <div className="jogar-fim" style={{ textAlign: 'center', padding: '10px 0' }}>
               <h1 style={{ marginBottom: '12px' }}>FIM DO QUIZ!</h1>
 
-              {/* Badge da Área */}
+              {/* Badge da Área e Login (somente se autenticado) */}
               <div
                 style={{
-                  display: 'inline-block',
-                  backgroundColor: '#f3e8ff',
-                  color: '#5e2a84',
-                  padding: '6px 16px',
-                  borderRadius: '20px',
-                  fontSize: '0.9rem',
-                  fontWeight: 'bold',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  flexWrap: 'wrap',
                   marginBottom: '20px',
                 }}
               >
-                Área: {nomeAreaAtual}
+                {loginUsuario && (
+                  <span
+                    style={{
+                      backgroundColor: '#ede9fe',
+                      color: '#3b0764',
+                      padding: '6px 14px',
+                      borderRadius: '20px',
+                      fontSize: '0.88rem',
+                      fontWeight: 'bold',
+                    }}
+                  >
+                    {loginUsuario}
+                  </span>
+                )}
+
+                <span
+                  style={{
+                    backgroundColor: '#f3e8ff',
+                    color: '#5e2a84',
+                    padding: '6px 16px',
+                    borderRadius: '20px',
+                    fontSize: '0.9rem',
+                    fontWeight: 'bold',
+                  }}
+                >
+                  Área: {nomeAreaAtual}
+                </span>
               </div>
 
               {/* Card de Destaque da Pontuação com Emoji Condicional */}
@@ -306,7 +515,26 @@ export function Jogar() {
                   Você acertou <strong>{acertos}</strong> de{' '}
                   <strong>{perguntasFiltradas.length}</strong> perguntas
                 </div>
+
+                {autenticado && usuarioResumo && (
+                  <div
+                    style={{
+                      marginTop: '10px',
+                      fontSize: '0.88rem',
+                      fontWeight: '600',
+                      color: '#3b0764',
+                    }}
+                  >
+                    Acumulado na conta: {usuarioResumo.total_pontos ?? 0} pts
+                  </div>
+                )}
               </div>
+
+              {statusSalvamento && (
+                <p style={{ marginBottom: '14px', fontSize: '0.92rem', color: '#4a1d6e' }}>
+                  {statusSalvamento}
+                </p>
+              )}
 
               <p style={{ marginBottom: '12px' }}>
                 <strong>Por favor, preencha nosso formulário de feedback:</strong>
@@ -347,7 +575,7 @@ export function Jogar() {
             </div>
           ) : (
             <div className="jogar-pergunta-box">
-              {/* Cabeçalho limpo sem valores de pontos */}
+              {/* Cabeçalho com login do usuário apenas quando autenticado */}
               <div
                 style={{
                   display: 'flex',
@@ -362,19 +590,36 @@ export function Jogar() {
                   Pergunta {indicePergunta + 1} de {perguntasFiltradas.length}
                 </span>
 
-                <span
-                  style={{
-                    fontSize: '0.8rem',
-                    padding: '4px 10px',
-                    borderRadius: '12px',
-                    backgroundColor: '#f3e8ff',
-                    color: '#5e2a84',
-                    fontWeight: 'bold',
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  {perguntaAtual.area.replace('-', ' ')} • {perguntaAtual.nivel}
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  {loginUsuario && (
+                    <span
+                      style={{
+                        fontSize: '0.8rem',
+                        padding: '4px 10px',
+                        borderRadius: '12px',
+                        backgroundColor: '#ede9fe',
+                        color: '#3b0764',
+                        fontWeight: 'bold',
+                      }}
+                    >
+                      {loginUsuario}
+                    </span>
+                  )}
+
+                  <span
+                    style={{
+                      fontSize: '0.8rem',
+                      padding: '4px 10px',
+                      borderRadius: '12px',
+                      backgroundColor: '#f3e8ff',
+                      color: '#5e2a84',
+                      fontWeight: 'bold',
+                      textTransform: 'uppercase',
+                    }}
+                  >
+                    {perguntaAtual.area.replace('-', ' ')} • {perguntaAtual.nivel}
+                  </span>
+                </div>
               </div>
 
               <h2>{perguntaAtual.pergunta}</h2>

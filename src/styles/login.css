@@ -32,15 +32,15 @@
   padding: 20px;
 }
 
-/* Caixa de texto */
+/* Caixa de login/cadastro */
 .login-container .caixa-de-texto {
-  width: 90%;
-  max-width: 650px;
-  margin: 40px auto;
-  padding: 40px;
+  width: 100%;
+  max-width: 480px;
+  margin: 20px auto;
+  padding: 36px 32px;
   background: #ffffff;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
   transition: transform 0.3s ease;
   text-align: center;
 }
@@ -51,35 +51,134 @@
 
 .login-container .caixa-de-texto h1 {
   text-align: center;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
   color: #5b2c83;
-  font-size: 35px;
+  font-size: 32px;
   font-weight: 800;
 }
 
-.login-container .caixa-de-texto h2 {
+.login-subtitulo {
+  line-height: 1.5;
   text-align: center;
-  margin-bottom: 20px;
-  color: #5b2c83;
-  font-size: 24px;
-  font-weight: 600;
-}
-
-.login-container .caixa-de-texto p {
-  line-height: 1.6;
-  text-align: center;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 400;
-  color: #333333;
+  color: #555555;
+  margin-bottom: 22px;
 }
 
-.login-container .caixa-de-texto .instagram-handle {
-  margin-top: 15px;
+/* Alertas de erro e sucesso */
+.login-alerta {
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.login-alerta.erro {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.login-alerta.sucesso {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+/* Formulário */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  font-size: 14px;
   font-weight: 600;
-  color: #7014ad;
+  color: #4b1f70;
 }
 
-/* Footer e Botão */
+.input-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-family: "Outfit", sans-serif;
+  font-size: 15px;
+  color: #222222;
+  background-color: #fafafa;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+  border-color: #7c3aed;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+/* Botão Entrar / Cadastrar */
+.botao-submit {
+  margin-top: 8px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #5b2c83, #7c3aed);
+  color: #ffffff;
+  font-family: "Outfit", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.botao-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(112, 20, 173, 0.35);
+}
+
+.botao-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Alternar entre Login e Cadastro */
+.login-alternar {
+  margin-top: 20px;
+  font-size: 15px;
+  color: #333333;
+  text-align: center;
+}
+
+.link-alternar {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #7014ad;
+  font-family: "Outfit", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-alternar:hover {
+  color: #4b1f70;
+}
+
+/* Footer e Botão Voltar */
 .login-footer {
   width: 100%;
   padding: 25px;
@@ -150,4 +249,20 @@
   top: -45%;
   background-color: #7014ad;
   transform: translateX(-50%) scaleY(1.3) scaleX(0.8);
+}
+
+/* Responsividade para celulares */
+@media (max-width: 600px) {
+  .login-main {
+    padding: 14px;
+  }
+
+  .login-container .caixa-de-texto {
+    padding: 28px 20px;
+    border-radius: 16px;
+  }
+
+  .login-container .caixa-de-texto h1 {
+    font-size: 26px;
+  }
 }

@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Backend Python / segredos
+backend/.env
+backend/__pycache__/
+backend/venv/
+backend/.venv/

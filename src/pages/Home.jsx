@@ -1,21 +1,92 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import '../styles/inicial.css';
 
 import ottoImg from '../assets/Otto_FelizinhosA.png';
 import siciliaImg from '../assets/Sicilia_FelizinhosA.png';
 
 export function Home() {
+  const navigate = useNavigate();
+  const [usuario, setUsuario] = useState(null);
+
+  const lerSessao = () => {
+    const token = localStorage.getItem('amethra_token');
+    if (!token) {
+      setUsuario(null);
+      return;
+    }
+
+    try {
+      const salvo = JSON.parse(localStorage.getItem('amethra_usuario') || 'null');
+      setUsuario(salvo);
+    } catch {
+      setUsuario(null);
+    }
+  };
+
+  useEffect(() => {
+    lerSessao();
+    window.addEventListener('storage', lerSessao);
+    return () => window.removeEventListener('storage', lerSessao);
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('amethra_token');
+    localStorage.removeItem('amethra_usuario');
+    setUsuario(null);
+    navigate('/', { replace: true });
+  };
+
+  const nomeExibido = usuario?.nome || usuario?.login || null;
+
   return (
     <div className="home-container">
       <header className="navbar">
         <h1 className="logo">AMETHRA</h1>
-        <nav className="nav-buttons">
-          <Link to="/regras" className="btn-nav">REGRAS</Link>
-          <Link to="/login" className="btn-nav">LOGIN</Link>
-          <Link to="/jogar" className="btn-nav">JOGAR</Link>
-          <Link to="/sobre" className="btn-nav">SOBRE NÓS</Link>
-        </nav>
+
+        <div className="nav-right" style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+          {nomeExibido && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                color: '#fff',
+                fontSize: '0.95rem',
+              }}
+            >
+              <span>
+                Olá, <strong>{nomeExibido}</strong>
+              </span>
+              <span>•</span>
+              <button
+                type="button"
+                onClick={handleLogout}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  padding: 0,
+                  color: '#fff',
+                  textDecoration: 'underline',
+                  cursor: 'pointer',
+                  fontSize: '0.95rem',
+                }}
+              >
+                Sair da conta
+              </button>
+            </div>
+          )}
+
+          <nav className="nav-buttons">
+            <Link to="/regras" className="btn-nav">REGRAS</Link>
+            {!nomeExibido && (
+              <Link to="/login" className="btn-nav">LOGIN</Link>
+            )}
+            <Link to="/jogar" className="btn-nav">JOGAR</Link>
+            <Link to="/ranking" className="btn-nav">RANKING</Link>
+            <Link to="/sobre-nos" className="btn-nav">SOBRE NÓS</Link>
+          </nav>
+        </div>
       </header>
 
       <main className="main-content">

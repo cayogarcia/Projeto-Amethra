@@ -5,6 +5,7 @@ import { Regras } from './pages/Regras';
 import { SobreNos } from './pages/SobreNos';
 import { Jogar } from './pages/Jogar';
 import { Login } from './pages/Login';
+import { Ranking } from './pages/Ranking';
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="/jogar" element={<Jogar />} />
         <Route path="/login" element={<Login />} />
         <Route path="/sobre" element={<Navigate to="/sobre-nos" replace />} />
+        <Route path="/ranking" element={<Ranking />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
