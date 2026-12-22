@@ -178,11 +178,16 @@
   color: #4b1f70;
 }
 
-/* Footer e Botão Voltar */
+/* Footer padrão e Botão Voltar */
 .login-footer {
+  margin-top: auto;
   width: 100%;
-  padding: 25px;
-  text-align: center;
+  padding: 22px 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #4a1d6e;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .login-footer a {
@@ -264,5 +269,9 @@
 
   .login-container .caixa-de-texto h1 {
     font-size: 26px;
+  }
+
+  .login-footer {
+    padding: 18px 16px;
   }
 }
