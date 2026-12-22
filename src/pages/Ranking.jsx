@@ -52,7 +52,7 @@ export function Ranking() {
               marginBottom: '20px',
             }}
           >
-            <h1 style={{ margin: 0 }}>RANKING AMETHRA</h1>
+            <h1 style={{ color: '#5e2a84', margin: 0 }}>RANKING AMETHRA</h1>
             <button
               type="button"
               className="botao-padrao"
